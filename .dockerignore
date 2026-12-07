@@ -1,0 +1,10 @@
+.git
+.idea
+.gradle
+**/build
+practise-10-res
+postman
+scripts
+README.md
+*.pdf
+.env

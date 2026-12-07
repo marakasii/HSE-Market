@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+.DS_Store
+.env
+practise-10-res/
+/КПО-ДЗ-4-ВышМаркет.pdf
+__pycache__/
+*.pyc

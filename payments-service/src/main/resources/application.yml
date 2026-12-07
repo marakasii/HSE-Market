@@ -1,0 +1,30 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: payments-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/payments}
+    username: ${SPRING_DATASOURCE_USERNAME:payments}
+    password: ${SPRING_DATASOURCE_PASSWORD:payments}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  liquibase:
+    change-log: classpath:db/payments/changelog.yml
+  mvc:
+    problemdetails:
+      enabled: true
+  task:
+    scheduling:
+      pool:
+        size: 2
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+market:
+  payments:
+    inbox:
+      enabled: ${MARKET_PAYMENTS_INBOX_ENABLED:true}
+      poll-ms: ${MARKET_PAYMENTS_INBOX_POLL_MS:250}

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: market-gateway
+  mvc:
+    problemdetails:
+      enabled: true
+market:
+  routing:
+    orders-base-url: ${ORDERS_BASE_URL:http://orders-service:8080}
+    payments-base-url: ${PAYMENTS_BASE_URL:http://payments-service:8080}
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+    disable-swagger-default-url: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
